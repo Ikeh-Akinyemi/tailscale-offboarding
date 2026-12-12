@@ -1,0 +1,23 @@
+{
+  "name": "tailscale-offboarding",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "trigger dev",
+    "deploy": "trigger deploy",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "type": "module",
+  "dependencies": {
+    "@trigger.dev/sdk": "^4.9.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "trigger.dev": "^4.9.7",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22.22"
+  }
+}
