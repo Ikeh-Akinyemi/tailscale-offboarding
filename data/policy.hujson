@@ -1,0 +1,39 @@
+// Murmurly's tailnet policy file, for the offboarding agent demo.
+{
+  // Teams. The offboarding agent takes leavers out of these lists itself.
+  "groups": {
+    "group:eng":    ["Ikeh-Akinyemi@github", "0xull@github"],
+    "group:oncall": ["Ikeh-Akinyemi@github", "0xull@github"],
+  },
+
+  // Who can tag devices.
+  "tagOwners": {
+    "tag:staging": ["group:eng"],
+    // Dami set up the production boxes and is the only one who tags them for now.
+    "tag:prod": ["0xull@github"],
+  },
+
+  "grants": [
+    // Engineers can reach the staging servers.
+    {"src": ["group:eng"], "dst": ["tag:staging"], "ip": ["*"]},
+
+    // On-call can reach the production database.
+    {"src": ["group:oncall"], "dst": ["tag:prod"], "ip": ["tcp:5432"]},
+
+    // Temporary SSH into production for Dami's December database migration.
+    {"src": ["0xull@github"], "dst": ["tag:prod"], "ip": ["tcp:22"]},
+
+    // Everyone can reach their own devices.
+    {"src": ["autogroup:member"], "dst": ["autogroup:self"], "ip": ["*"]},
+  ],
+
+  "ssh": [
+    // Users can SSH into their own devices in check mode.
+    {
+      "action": "check",
+      "src":    ["autogroup:member"],
+      "dst":    ["autogroup:self"],
+      "users":  ["autogroup:nonroot", "root"],
+    },
+  ],
+}
